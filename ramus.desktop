@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Ramus
+Comment=Ramus Educational
+StartupWMClass=com-ramussoft-local-Main
+Exec=~/ramus-2.0/ramus.sh
+Icon=~/ramus-2.0/icon.png
+Terminal=false
+Type=Application
+Categories=Education;Graphics;
