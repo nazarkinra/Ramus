@@ -2,6 +2,7 @@
  * Created on 20/6/2005
  */
 package com.dsoft.utils;
+import java.util.Base64;
 
 import java.awt.Color;
 import java.awt.Container;
@@ -32,7 +33,7 @@ import javax.swing.JTable;
 import javax.swing.UIManager;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
-import javax.xml.bind.DatatypeConverter;
+
 
 import com.dsoft.pb.idef.ResourceLoader;
 import com.ramussoft.pb.frames.components.RowFindPanel;
@@ -41,6 +42,27 @@ import com.ramussoft.pb.frames.components.RowFindPanel;
  * @author ZDD
  */
 public class Options {
+    private static final char[] HEX_ARRAY = "0123456789ABCDEF".toCharArray();
+    public static String bytesToHex(byte[] bytes) {
+        char[] hexChars = new char[bytes.length * 2];
+        for (int j = 0; j < bytes.length; j++) {
+            int v = bytes[j] & 0xFF;
+            hexChars[j * 2] = HEX_ARRAY[v >>> 4];
+            hexChars[j * 2 + 1] = HEX_ARRAY[v & 0x0F];
+        }
+        return new String(hexChars);
+    }
+
+    public static byte[] hexToBytes(String s) {
+        int len = s.length();
+        byte[] data = new byte[len / 2];
+        for (int i = 0; i < len; i += 2) {
+            data[i / 2] = (byte) ((Character.digit(s.charAt(i), 16) << 4)
+                                 + Character.digit(s.charAt(i+1), 16));
+        }
+        return data;
+    }
+
     private static final String OPTIONS_CONF = "idef0-options.conf";
 
     private static String PB_DIR = "ramus";
@@ -673,7 +695,7 @@ public class Options {
         ByteArrayOutputStream os = new ByteArrayOutputStream();
         try {
             DataSaver.saveStroke(os, stroke, new DataLoader.MemoryData());
-            setString(name, DatatypeConverter.printHexBinary(os.toByteArray()));
+            setString(name, bytesToHex(os.toByteArray()));
         } catch (IOException e) {
         }
     }
@@ -683,7 +705,7 @@ public class Options {
         if (val == null)
             return defaultStroke;
         ByteArrayInputStream is = new ByteArrayInputStream(
-                DatatypeConverter.parseHexBinary(val));
+                hexToBytes(val));
         try {
             return DataLoader.readStroke(is, new DataLoader.MemoryData());
         } catch (IOException e) {// shell never happen

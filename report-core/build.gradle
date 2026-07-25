@@ -1,12 +1,12 @@
 group 'com.vitalex.ramus'
 version '1.0-SNAPSHOT'
 
-apply plugin: 'java'
+apply plugin: 'java-library'
 
 dependencies {
-    compile project(':data-framework-common')
-    compile project(':database-storage')
-    compile project(':core')
-    compile 'net.htmlparser.jericho:jericho-html:3.3'
-    testCompile group: 'junit', name: 'junit', version: '4.11'
+    api project(':data-framework-common')
+    api project(':database-storage')
+    api project(':core')
+    api 'net.htmlparser.jericho:jericho-html:3.3'
+    testImplementation group: 'junit', name: 'junit', version: '4.11'
 }
