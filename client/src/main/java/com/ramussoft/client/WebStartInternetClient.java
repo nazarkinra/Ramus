@@ -17,8 +17,6 @@ import java.util.ResourceBundle;
 import java.util.StringTokenizer;
 import java.util.Vector;
 import java.util.jar.JarOutputStream;
-import java.util.jar.Pack200;
-import java.util.jar.Pack200.Unpacker;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
@@ -120,7 +118,6 @@ public class WebStartInternetClient {
 
             is = getClass()
                     .getResourceAsStream("/com/ramussoft/client/lib.zip");
-            Unpacker unpacker = Pack200.newUnpacker();
 
             Window window = new Window(null);
             window.add(new Label(bundle.getString("Client.Unpacking")));
@@ -140,26 +137,7 @@ public class WebStartInternetClient {
                         c.mkdirs();
                     } else {
 
-                        if (name.endsWith(".pack")) {
-                            String fileName = name.substring(0,
-                                    name.length() - 5)
-                                    + ".jar";
 
-                            int r;
-                            ByteArrayOutputStream fos = new ByteArrayOutputStream();
-                            while ((r = zis.read(buff)) > 0) {
-                                fos.write(buff, 0, r);
-                            }
-                            fos.close();
-
-                            FileOutputStream fostream = new FileOutputStream(
-                                    fileName);
-                            JarOutputStream jostream = new JarOutputStream(
-                                    fostream);
-                            unpacker.unpack(new ByteArrayInputStream(fos
-                                    .toByteArray()), jostream);
-                            jostream.close();
-                        } else {
                             String fileName = name;
 
                             int r;
@@ -169,7 +147,6 @@ public class WebStartInternetClient {
                                 fos.write(buff, 0, r);
                             }
                             fos.close();
-                        }
                     }
                 }
                 zis.close();

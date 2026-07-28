@@ -1,20 +1,20 @@
 group 'com.vitalex.ramus'
 version '1.0-SNAPSHOT'
 
-apply plugin: 'java'
+apply plugin: 'java-library'
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    compile project(':core')
-    compile project(':gui-qualifier')
-    compile project(':idef0-common')
-    compile project(':excel-import-export')
-    compile project(':print-to-pdf')
-    compile 'com.h2database:h2:1.3.163'
-    testCompile group: 'junit', name: 'junit', version: '4.11'
+    api project(':core')
+    api project(':gui-qualifier')
+    api project(':idef0-common')
+    api project(':excel-import-export')
+    api project(':print-to-pdf')
+    api 'com.h2database:h2:1.3.163'
+    testImplementation group: 'junit', name: 'junit', version: '4.11'
 }
 
 task runLocal(type: JavaExec) {

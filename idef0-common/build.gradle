@@ -1,21 +1,21 @@
 group 'com.vitalex.ramus'
 version '1.0-SNAPSHOT'
 
-apply plugin: 'java'
+apply plugin: 'java-library'
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    compile project(':gui-framework-common')
-    compile project(':gui-framework-core')
-    compile project(':idef0-core')
-    compile project(':report-common')
-    compile 'org.freehep:freehep-graphicsio-emf:2.4'
-    compile 'batik:batik-svggen:1.6-1'
-    compile 'javax.help:javahelp:2.0.05'
-    compile 'com.barchart.wrap:barchart-wrap-browser-launcher:1.3.0-build001'
+    api project(':gui-framework-common')
+    api project(':gui-framework-core')
+    api project(':idef0-core')
+    api project(':report-common')
+    api 'org.freehep:freehep-graphicsio-emf:2.4'
+    api 'batik:batik-svggen:1.6-1'
+    api 'javax.help:javahelp:2.0.05'
+    api 'com.barchart.wrap:barchart-wrap-browser-launcher:1.3.0-build001'
 
-    testCompile group: 'junit', name: 'junit', version: '4.11'
+    testImplementation group: 'junit', name: 'junit', version: '4.11'
 }

@@ -1,23 +1,24 @@
 group 'com.vitalex.ramus'
 version '1.0-SNAPSHOT'
 
-apply plugin: 'java'
+apply plugin: 'java-library'
 
 repositories {
     mavenCentral()
     maven {
         url 'http://java.freehep.org/maven2'
+        allowInsecureProtocol = true
     }
 }
 
 dependencies {
-    compile project(':net-common')
-    compile project(':core')
-    compile project(':gui-qualifier')
-    compile project(':idef0-common')
-    compile project(':excel-import-export')
-    compile project(':script-framework')
-    compile 'com.caucho:hessian:4.0.38'
-    compile 'javax.jnlp:jnlp:1.2'
-    testCompile group: 'junit', name: 'junit', version: '4.11'
+    api project(':net-common')
+    api project(':core')
+    api project(':gui-qualifier')
+    api project(':idef0-common')
+    api project(':excel-import-export')
+    api project(':script-framework')
+    api 'com.caucho:hessian:4.0.38'
+    api 'javax.jnlp:jnlp:1.2'
+    testImplementation group: 'junit', name: 'junit', version: '4.11'
 }
