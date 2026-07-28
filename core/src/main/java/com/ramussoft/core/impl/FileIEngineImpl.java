@@ -30,6 +30,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipException;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
+import java.nio.charset.Charset;
 
 import javax.xml.transform.TransformerConfigurationException;
 
@@ -163,7 +164,7 @@ public class FileIEngineImpl extends IEngineImpl {
         this.file = file;
         String copy = tmpPath + File.separator + "source.rms";
         copy(file, new File(copy));
-        zFile = new ZipFile(file);
+        zFile = new ZipFile(file, ZipFile.OPEN_READ, Charset.forName("Cp866"));
         if (!ignoreFileVersion) {
             checkFileVersion();
         }
@@ -408,15 +409,15 @@ public class FileIEngineImpl extends IEngineImpl {
             zFile.close();
         if (file.exists())
             if (!file.delete()) {
-                zFile = new ZipFile(this.file);
+                zFile = new ZipFile(this.file, ZipFile.OPEN_READ, Charset.forName("Cp866"));
                 throw new IOException("Can not delete existsing file " + file);
             }
         if (!out.renameTo(file)) {
-            zFile = new ZipFile(this.file);
+            zFile = new ZipFile(this.file, ZipFile.OPEN_READ, Charset.forName("Cp866"));
             throw new IOException("Can not set name of file " + file);
         }
         this.file = file;
-        zFile = new ZipFile(this.file);
+        zFile = new ZipFile(this.file, ZipFile.OPEN_READ, Charset.forName("Cp866"));
         if (oLock != null) {
             oLock.seek(0);
             oLock.setLength(0);
@@ -439,8 +440,7 @@ public class FileIEngineImpl extends IEngineImpl {
     public ZipOutputStream writeToStream(OutputStream stream)
             throws IOException {
 
-        ZipOutputStream zos = new ZipOutputStream(new BufferedOutputStream(
-                stream));
+        ZipOutputStream zos = new ZipOutputStream(new BufferedOutputStream(stream), Charset.forName("Cp866"));
 
         ZipEntry ze = new ZipEntry(APPLICATION_METADATA);
 
