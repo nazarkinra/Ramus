@@ -2,7 +2,6 @@
  * Created on 20/6/2005
  */
 package com.dsoft.utils;
-import java.util.Base64;
 
 import java.awt.Color;
 import java.awt.Container;
