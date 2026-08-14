@@ -39,21 +39,24 @@ public class Startup {
             JOptionPane.showMessageDialog(null,
                     "Unknow java version, application may not work");
         } else {
-            StringTokenizer st = new StringTokenizer(version, ".");
-            String f = st.nextToken();
-            String s = st.nextToken();
-            if (f.equals("1")) {
-                try {
-                    if (Integer.parseInt(s) < 6) {
+            if (version.startsWith("1.")) {
+                StringTokenizer st = new StringTokenizer(version, ".");
+                String f = st.nextToken();
+                if (st.hasMoreTokens()) {
+                    String s = st.nextToken();
+                    try {
+                        if (Integer.parseInt(s) < 8) {
+                            JOptionPane.showMessageDialog(null,
+                                    "Java version must be 1.8 or higher");
+                            System.exit(1);
+                        }
+                    } catch (Exception e) {
                         JOptionPane.showMessageDialog(null,
-                                "Java version must be 1.6 or higher");
-                        System.exit(1);
+                                "Unknow java version, application may not work");
                     }
-                } catch (Exception e) {
-                    JOptionPane.showMessageDialog(null,
-                            "Unknow java version, application may not work");
                 }
             }
+            // For Java 9 and higher, version is "9", "11", "21" etc, which is >= 1.8
         }
 
         String homePath = getParentFile(decode(getInstallLocation().getFile()))
