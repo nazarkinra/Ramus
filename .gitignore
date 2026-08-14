@@ -100,4 +100,3 @@ tmp/
 # TeXlipse plugin
 .texlipse
 deb/
-*.deb
