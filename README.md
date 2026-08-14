@@ -12,7 +12,7 @@ You can quickly install the application using the pre-compiled Debian package pr
 
 Once downloaded, you can install it via terminal:
 ```bash
-sudo apt install ./имя_файла.deb
+sudo apt install ./ramus-2.0.deb
 
 ```
 
@@ -39,12 +39,5 @@ The original codebase relied on several Java APIs that have since been deprecate
 3. **Run the application**:
 ```bash
 ./gradlew runLocal
-
-```
-
-
-*(Or run the main class `com.ramussoft.Startup` inside the `startup` module).*
-
-```
 
 ```
