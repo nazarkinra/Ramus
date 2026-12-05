@@ -41,3 +41,13 @@ The original codebase relied on several Java APIs that have since been deprecate
 ./gradlew runLocal
 
 ```
+
+## 📄 License
+
+Ramus is distributed under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-only),
+the same license as the original project (as declared in the application's About dialog).
+
+Original work Copyright © 2005–2017 Oleksiy Chizhevskiy, Vitaliy Yakovchuk
+([ramussoftware.com](http://ramussoftware.com/)). This repository is a fork and preserves
+the original license: you may use, modify and distribute it, provided derivative works
+remain open under the same GPL-3.0 license.
